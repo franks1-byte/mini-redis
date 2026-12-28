@@ -14,9 +14,12 @@ import miniredis.ListValue;
 import miniredis.SetValue;
 import miniredis.SortedSet;
 
-/** Loads a dump.rdb written by Redis 4 to 7.2 (or by RdbWriter). */
+/**
+ * Loads a dump.rdb written by real Redis or by RdbWriter, up to RDB version 12. What version 12 added, an
+ * expiry on single hash fields, is refused by its type number.
+ */
 public final class RdbReader {
-    private static final int MAX_VERSION = 11;
+    private static final int MAX_VERSION = 12;
 
     private final ByteBuffer in;
     private final Keyspace keyspace;
@@ -203,7 +206,7 @@ public final class RdbReader {
             }
             case 20 -> set(Packed.listpack(string().data));
             default -> throw new IOException("key '" + key + "' has type " + type
-                    + ", which is not supported (streams and modules are not)");
+                    + ", which is not supported (streams, modules and hash fields that expire are not)");
         };
     }
 

@@ -45,7 +45,7 @@ socket bytes ──> RequestParser ──> Commands ──> Database ──> Rep
 - **Expiry** happens when a key is read, plus a sweep once a second for keys nobody reads.
 - **WATCH** keeps a list of watching connections per key and spoils their transaction when the key changes.
 - **RDB files.** The reader decodes the packed formats Redis uses for small values: listpack, ziplist,
-  intset, quicklist and LZF compressed strings, and checks the CRC-64 at the end.
+  intset, quicklist and LZF compressed strings, and checks the CRC-64 at the end. Versions up to 12 load.
 
 ## Commands
 
@@ -79,7 +79,7 @@ a `TreeSet`, and every single byte of a dump file is damaged in turn to make sur
 
 ## Differences from real Redis
 
-- No streams, Lua scripts, blocking pops, cluster, replication, append-only file, or RESP3.
+- No streams, Lua scripts, blocking pops, cluster, replication, append-only file, RESP3, or expiry on single hash fields.
 - `BGSAVE` cannot fork a process from Java. The snapshot is built on the server thread and only the disk
   write is in the background, so a very large dataset pauses for a moment.
 - There is no password. It listens on 127.0.0.1 unless you change `--host`.
